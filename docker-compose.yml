@@ -1,0 +1,37 @@
+version: '3'
+
+services:
+
+  backend:
+    build: .
+
+    ports:
+      - "3000:3000"
+
+    depends_on:
+      - postgres
+      - rabbitmq
+
+  postgres:
+    image: postgres
+
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: testdb
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management
+
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+volumes:
+  postgres_data:
